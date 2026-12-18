@@ -88,12 +88,16 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être contournés par n'importe qui, et ici les champs sont en texte libre. Le serveur ne doit pas faire confiance à ce qu'il reçoit : c'est notre code PHP qui contrôle chaque saisie.
+
+2. Elle est appliquée dans la requête de R4, avec `statut = 'confirmee'` dans le WHERE. Si on l'oubliait, Mme Hanta verrait des jours « complets » alors que des places sont libres, et des demandes seraient refusées à tort.
+
+3. Avec un ordre fixe, une même saisie donne toujours le même message, et on ne calcule pas avec des données déjà fausses. Exemple : du 2026-03-03 au 2026-03-08 (date du jour 2026-03-02) viole R2 (6 jours) et R3 (début trop proche) ; seul R2 s'affiche, car il est contrôlé avant R3.
 
 ### Niveau 2
 
-1. 
+1.  
 2. 
 3. 
+
+
