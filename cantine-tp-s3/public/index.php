@@ -30,7 +30,7 @@ Flight::route('POST /reserver', function () {
     $client = trim($donnees['client'] ?? '');        // '' si le champ est absent
     $dateDebut = trim($donnees['date_debut'] ?? ''); // '' si le champ est absent
     $dateFin = trim($donnees['date_fin'] ?? '');     // '' si le champ est absent
-    $dateJour = trim($donnees['date_jour'] ?? '');   // '' si le champ est absent
+    $dateJour = trim($donnees['date_jour'] ?? '');   // ''si le champ est absent
 
 
     $menu = $donnees['menu'] ?? '';
