@@ -30,6 +30,10 @@ Flight::route('POST /reserver', function () {
     $dateFin = trim($donnees['date_fin'] ?? '');     // '' si le champ est absent
     $dateJour = trim($donnees['date_jour'] ?? '');   // '' si le champ est absent
 
+
+    $menu = $donnees['menu'] ?? '';
+    $couverts = $donnees['couverts'] ?? '';
+
     $message = null;
     $type = 'erreur';
 
@@ -83,7 +87,7 @@ Flight::route('POST /reserver', function () {
         );
         $stmt->execute([$client, $menu, (int) $couverts, $dateDebut, $dateFin, 0, 'confirmee', $dateJour]);
 
-        $message = "Dates correctes.";
+        $message =  "Réservation enregistrée";
         $type = 'succes';
     }
 
