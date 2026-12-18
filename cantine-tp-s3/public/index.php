@@ -77,9 +77,24 @@ Flight::route('POST /reserver', function () {
 
     // erreur ou succes @ date
     if ($message === null) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([$client, $menu, (int) $couverts, $dateDebut, $dateFin, 0, 'confirmee', $dateJour]);
+
         $message = "Dates correctes.";
         $type = 'succes';
     }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => $donnees,
+        'dateJour' => $dateJour,
+    ]);
 
 });
 
