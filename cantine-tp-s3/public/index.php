@@ -1,6 +1,8 @@
 <?php
-
 declare(strict_types=1);
+
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -38,6 +40,34 @@ Flight::route('POST /reserver', function () {
     $type = 'erreur';
 
     // ... contrôles, enregistrement ...
+
+
+    //R1: champ nom, date couvert
+    //--client
+    $client = isset($donnees['client']) ? trim($donnees['client']) : '';
+    if (mb_strlen($client, 'UTF-8') > 40) {
+        $message = $message. " | nombre de caractere doit inferieur 40 |";
+    }
+
+    //--couvert par jour
+    $couvert_jour = $donnees['couverts'];
+    if (filter_var($couvert_jour, FILTER_VALIDATE_INT) !== false) {
+        $entier = (int)$couvert_jour;
+    } else {
+        $message .= $message. " |le couvert jour doit un entier entre 1-50 |";
+    }
+
+    //--menu
+    $menu = $donnees['menu'];
+
+    $stmt = $pdo->prepare('SELECT * FROM menus WHERE code = :code');
+    $stmt->execute([':code' => $menu]);
+    $menu_existe = $stmt->fetchColumn();        // false si aucune ligne
+    // echo $menu_existe;
+    // echo $menu;
+    if (!$menu_existe) {
+        $message = $message." | menu non existe |";
+    }
 
     // R2 : dates correctes
     if ($message === null) {
@@ -78,6 +108,9 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+    if ($message) {
+        echo $message;
+    }
 
     // erreur ou succes @ date
     if ($message === null) {
