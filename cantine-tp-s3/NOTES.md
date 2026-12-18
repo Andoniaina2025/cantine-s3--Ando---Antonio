@@ -7,7 +7,7 @@
 | Étudiant A | ANDRIAINJATOVO                  | ETU5026           | Andoniaina2025               |
 | Étudiant B | RAFANOMEZANTSOA Antonio Cyprien | ETU4966           | NoSYSTE-m                    |
 
-Adresse du dépôt public : https://github.com/Andoniaina2025/-Tsara-Sakafo-20261812
+Adresse du dépôt public : https://github.com/Andoniaina2025/cantine-s3--Ando---Antonio
 
 ---
 
