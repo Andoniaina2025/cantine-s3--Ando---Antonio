@@ -66,12 +66,10 @@ Flight::route('POST /reserver', function () {
     $stmt = $pdo->prepare('SELECT * FROM menus WHERE code = :code');
     $stmt->execute([':code' => $menu]);
     $menu_existe = $stmt->fetchColumn();        // false si aucune ligne
-    // echo $menu_existe;
-    // echo $menu;
+  
     if (!$menu_existe) {
         $message = $message." | menu non existe |";
     }
-
     // R2
     if ($message === null) {
         // Vérifier qu'une date existe vraiment
