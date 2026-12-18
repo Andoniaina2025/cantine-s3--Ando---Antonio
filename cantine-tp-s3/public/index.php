@@ -57,7 +57,7 @@ Flight::route('POST /reserver', function () {
             $message = $message.'| couvert doit entre 1-50|';
         }
     } else {
-        $message .= $message. " |le couvert jour doit un entier entre 1-50 |";
+        $message = $message. " |le couvert jour doit un entier entre 1-50 |";
     }
 
     //--menu
@@ -158,6 +158,22 @@ Flight::route('POST /reserver', function () {
     ]);
 
 });
+
+function calculerMontant(int $couverts, int $nbJours, int $prixCouvert, int $ecart): int{
+    $repas = $couverts * $nbJours;
+    $montant = $repas * $prixCouvert;                    
+
+    if ($ecart >= 2 && $ecart <= 4) {                    // R5 : express (+10 %)
+        $montant = $montant + intdiv($montant, 10);
+    }
+
+    if ($repas >= 100) {                                 // R6 : grand groupe (-10 %)
+        $montant = $montant - intdiv($montant, 10);
+    }
+
+    return intdiv($montant + 99, 100) * 100;             // R7 : centaine supérieure
+}
+
 
 
 Flight::start();
