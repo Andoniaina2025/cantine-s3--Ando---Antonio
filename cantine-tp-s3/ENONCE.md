@@ -97,7 +97,7 @@ Créez la route `POST /reserver` qui :
 **R1 · Saisies correctes**
 
 - Le **nom du client**, une fois les espaces du début et de la fin enlevés, compte de 1 à 40 caractères.
-- Le nombre de **couverts par jour** est un entier de 1 à 50. Sont refusés : `0`, `51`, `abc`, `12,5`.
+- Le nombre de **couverts par jour** est un entier de 1 à 50. Sont refusés : `0`, `51`, `abc`, `12,5`. 
 - Le **menu** existe dans la table `menus`.
 
 *Exemple : « Rakoto », 20 couverts, menu classique → valide. Cas limites : 50 couverts accepté, 51 refusé.*

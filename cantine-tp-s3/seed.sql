@@ -19,3 +19,6 @@ VALUES
     (8, 'Madame Razafy', 'zebu', 12, '2026-03-05', '2026-03-05', 54000, 'confirmee', '2026-02-24', NULL, 0),
     (9, 'Cabinet Ravo', 'classique', 15, '2026-03-02', '2026-03-02', 45000, 'confirmee', '2026-02-25', NULL, 0),
     (10, 'Lycée Ambohijatovo', 'classique', 10, '2026-03-16', '2026-03-16', 30000, 'annulee', '2026-02-18', '2026-03-01', 30000);
+
+
+select * from menus where code='?';
