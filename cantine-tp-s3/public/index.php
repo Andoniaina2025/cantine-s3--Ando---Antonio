@@ -24,8 +24,8 @@ Flight::route('GET /', function () {
 
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
-    $client = $donnees['client'] ?? '';              // '' si le champ est absent
-
+    // $client = $donnees['client'] ?? '';              // '' si le champ est absent
+    $client = isset($donnees['client']) ? trim($_POST['nom']) : '';
     // ... contrôles, enregistrement ...
 
     Flight::render('accueil', [
