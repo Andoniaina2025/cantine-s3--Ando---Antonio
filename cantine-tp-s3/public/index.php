@@ -132,6 +132,23 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+    // Enregistrement avec le montant calculé (R5, R6, R7)
+    if ($message === null) {
+        $montant = calculerMontant((int) $couverts, $duree, $prixCouvert, $ecart);
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([$client, $menu, (int) $couverts, $dateDebut, $dateFin, $montant, 'confirmee', $dateJour]);
+
+        $message = "Réservation enregistrée : montant à payer " . ariary($montant) . ".";
+        $type = 'succes';
+    }
+
+
+
+
     if ($message) {
         echo $message;
     }
