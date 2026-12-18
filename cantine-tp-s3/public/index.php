@@ -53,6 +53,9 @@ Flight::route('POST /reserver', function () {
     $couvert_jour = $donnees['couverts'];
     if (filter_var($couvert_jour, FILTER_VALIDATE_INT) !== false) {
         $entier = (int)$couvert_jour;
+        if ($entier < 1 || $entier > 50) {
+            $message = $message.'| couvert doit entre 1-50|';
+        }
     } else {
         $message .= $message. " |le couvert jour doit un entier entre 1-50 |";
     }
