@@ -69,7 +69,7 @@ Flight::route('POST /reserver', function () {
         $message = $message." | menu non existe |";
     }
 
-    // R2 : dates correctes
+    // R2
     if ($message === null) {
         // Vérifier qu'une date existe vraiment
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
@@ -92,7 +92,7 @@ Flight::route('POST /reserver', function () {
         }
     }
 
-    // R3 : délai de préparation
+    // R3
     if ($message === null) {
         $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
         $validJour = $jour !== false && $jour->format('Y-m-d') === $dateJour;
@@ -105,6 +105,29 @@ Flight::route('POST /reserver', function () {
             if ($ecart < 2) {
                 $message = "R3 : le premier jour doit tomber au moins 2 jours après la date du jour.";
             }
+        }
+    }
+
+    // R4
+    if ($message === null) {
+        $jourCourant = clone $debut;
+
+        for ($i = 0; $i < $duree; $i++) {
+            $dateTexte = $jourCourant->format('Y-m-d');
+
+            $stmt = $pdo->prepare(
+                "SELECT COALESCE(SUM(couverts), 0) FROM reservations
+                 WHERE statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?"   // Les dates AAAA-MM-JJ se comparent comme du texte
+            );
+            $stmt->execute([$dateTexte, $dateTexte]);
+            $dejaReserves = (int) $stmt->fetchColumn();
+
+            if ($dejaReserves + (int) $couverts > 120) {
+                $message = "R4 : plus assez de places le $dateTexte ($dejaReserves couverts déjà réservés sur 120).";
+                break;
+            }
+
+            $jourCourant->modify('+1 day');   // Passer au jour suivant
         }
     }
 
